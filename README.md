@@ -1,24 +1,35 @@
 # 📻 Foundry FM
 
-**Foundry FM** est un lecteur YouTube intégré à **Foundry Virtual Tabletop V14**, pensé pour diffuser et synchroniser simplement la musique d'une partie directement dans Foundry.
-
-Le **Game Master contrôle la diffusion globale**, tandis que chaque joueur dispose de son propre lecteur avec ses préférences de volume, de couleur, de position et d'affichage.
+**Lecteur YouTube synchronisé pour les tables Foundry VTT.** Le MJ contrôle la diffusion globale, tandis que chaque joueur personnalise son lecteur et son volume.
 
 > Toute la musique de la table, sans jongler entre plusieurs applications.
 
-## ✨ Version actuelle — 1.2.1
+[![Release](https://img.shields.io/github/v/release/Saurusius/foundry-fm?display_name=tag&style=flat-square)](https://github.com/Saurusius/foundry-fm/releases/latest) ![Foundry VTT](https://img.shields.io/badge/Foundry%20VTT-14-7b2d2d?style=flat-square) ![JavaScript](https://img.shields.io/badge/JavaScript-ES%20modules-333333?style=flat-square&logo=javascript) ![CSS](https://img.shields.io/badge/CSS-UI-333333?style=flat-square&logo=css3) ![Licence](https://img.shields.io/badge/Licence-MIT-2f855a?style=flat-square)
 
-La version **1.2.1** consolide la gestion de la file d'attente et des playlists avec un contrôle piste par piste.
+## Installation et mises à jour
 
-Elle ajoute notamment :
+### Depuis Foundry VTT (recommandé)
 
-- l'ajout d'une piste individuelle d'une playlist à la fin de la file ;
-- l'action **Lire ensuite** pour insérer une piste juste après le morceau en cours ;
-- un accès plus direct à la liste des pistes de chaque playlist ;
-- la possibilité d'ajouter plusieurs fois le même morceau à la file sans conflit ;
-- la conservation du glisser-déposer et de tous les outils d'édition existants.
+1. Dans **Configuration et installation**, ouvrez **Modules complémentaires → Installer un module**.
+2. Collez l'URL du manifeste :
 
-## 🎵 Fonctionnalités
+```text
+https://github.com/Saurusius/foundry-fm/releases/latest/download/module.json
+```
+
+3. Installez le module, puis activez **Foundry FM** dans votre monde.
+
+Ce manifeste permet à Foundry de détecter les mises à jour des versions publiées.
+
+### Installation manuelle
+
+Téléchargez `foundry-fm-vX.Y.Z.zip` depuis la [dernière release](https://github.com/Saurusius/foundry-fm/releases/latest). Extrayez son contenu dans `FoundryVTT/Data/modules/foundry-fm/`, avec `module.json` directement dans ce dossier. Relancez Foundry et activez le module.
+
+## Version actuelle — 1.2.2
+
+La version publiée et déclarée dans le manifeste est **1.2.2**. Les dernières notes détaillées du changelog sont celles de la 1.2.1, qui consolide la lecture piste par piste, la file d'attente et la synchronisation.
+
+## Fonctionnalités
 
 - Lecture de vidéos YouTube directement dans Foundry VTT.
 - Synchronisation de la lecture **MJ → joueurs**.
@@ -39,7 +50,7 @@ Elle ajoute notamment :
 - Position et état d'affichage mémorisés par utilisateur.
 - Notes de musique animées pendant la lecture.
 
-## 👑 Contrôles MJ
+## Contrôles MJ
 
 Le Game Master dispose de l'interface complète de Foundry FM.
 
@@ -60,7 +71,7 @@ Il peut :
 
 Le MJ reste le seul utilisateur à contrôler la diffusion globale.
 
-## 👥 Interface joueur
+## Interface joueur
 
 Les joueurs disposent volontairement d'une interface plus légère.
 
@@ -76,7 +87,7 @@ Ils peuvent :
 
 Les préférences d'un joueur n'affectent jamais celles des autres membres de la table.
 
-## 🎶 Playlists
+## Playlists
 
 Chaque profil Game Master dispose de ses propres playlists.
 
@@ -94,7 +105,7 @@ Depuis l'éditeur, il est possible de :
 - ajouter une playlist à la suite de la file actuelle ;
 - modifier manuellement l'ordre des morceaux.
 
-### 🖱️ Glisser-déposer
+### Glisser-déposer
 
 Les morceaux peuvent être réorganisés directement par **glisser-déposer** dans l'éditeur d'une playlist :
 
@@ -107,7 +118,7 @@ Le nouvel ordre est immédiatement sauvegardé dans la playlist du profil MJ.
 
 Les boutons **Monter** et **Descendre** restent disponibles comme méthode alternative.
 
-## 🎨 Personnalisation
+## Personnalisation
 
 Foundry FM mémorise individuellement les préférences de chaque utilisateur :
 
@@ -120,7 +131,7 @@ Foundry FM mémorise individuellement les préférences de chaque utilisateur :
 
 Chaque joueur peut ainsi organiser Foundry FM comme il le souhaite sans modifier l'expérience des autres utilisateurs.
 
-## 🔎 Recherche YouTube
+## Recherche YouTube
 
 La lecture d'une **URL YouTube fonctionne sans clé API**.
 
@@ -128,7 +139,7 @@ Une clé **YouTube Data API v3** est uniquement nécessaire pour utiliser la rec
 
 Elle peut être renseignée dans les paramètres du module. Pour limiter son utilisation à votre serveur Foundry, il est recommandé de restreindre cette clé depuis Google Cloud.
 
-## 🔊 Autoplay et navigateurs
+## Autoplay et navigateurs
 
 Les navigateurs modernes peuvent bloquer la lecture automatique de contenu audio tant que l'utilisateur n'a pas interagi avec la page.
 
@@ -136,54 +147,18 @@ Lors de sa première connexion, un joueur peut donc devoir cliquer une fois sur 
 
 Après cette première interaction, Foundry FM peut normalement suivre automatiquement la diffusion synchronisée du MJ.
 
-## 📦 Installation
+## Compatibilité et technologies
 
-### Méthode recommandée — installation par manifeste
+| Élément | Information |
+| --- | --- |
+| Version publiée | `1.2.2` |
+| Foundry VTT minimum | 14 |
+| Version vérifiée (manifeste) | 14 |
+| Langues déclarées | Français |
+| Technologies | JavaScript (ES modules .mjs), CSS, JSON, API Foundry VTT, intégration YouTube |
+| Identifiant du module | `foundry-fm` |
 
-Dans Foundry VTT :
-
-1. Ouvrez **Configuration et installation**.
-2. Allez dans **Modules complémentaires**.
-3. Cliquez sur **Installer un module**.
-4. Collez l'URL suivante :
-
-```text
-https://github.com/Saurusius/foundry-fm/releases/latest/download/module.json
-```
-
-Foundry utilisera automatiquement le ZIP correspondant à la version publiée.
-
-### Installation manuelle
-
-La dernière release est toujours disponible ici :
-
-```text
-https://github.com/Saurusius/foundry-fm/releases/latest
-```
-
-Téléchargez le fichier `foundry-fm-vX.Y.Z.zip`, puis extrayez son contenu dans :
-
-```text
-FoundryVTT/Data/modules/foundry-fm/
-```
-
-Le fichier `module.json` doit se trouver directement dans ce dossier.
-
-Relancez ensuite Foundry VTT et activez **Foundry FM** dans votre monde.
-
-## 🔄 Mises à jour
-
-Foundry FM utilise les **Releases GitHub** pour distribuer ses versions stables.
-
-Le manifeste stable est toujours disponible à cette adresse :
-
-```text
-https://github.com/Saurusius/foundry-fm/releases/latest/download/module.json
-```
-
-Lorsqu'une nouvelle version est publiée, Foundry peut ainsi détecter et installer automatiquement la mise à jour.
-
-## 🌿 Développement et publication
+## Développement et publication
 
 Le dépôt utilise deux branches permanentes :
 
@@ -200,7 +175,7 @@ Trois workflows GitHub Actions encadrent ce processus :
 
 ### Dev checks
 
-Déclenché automatiquement sur `dev`.
+Déclenché automatiquement sur `dev` et sur les pull requests ciblant cette branche.
 
 Il vérifie notamment :
 
@@ -231,15 +206,7 @@ Le workflow :
 
 Le développement quotidien doit donc rester sur **`dev`**. La branche **`master`** n'est mise à jour que par promotion d'une version validée.
 
-## 🧩 Compatibilité
-
-- **Foundry Virtual Tabletop : V14+**
-- Version minimum : **Foundry VTT 14**
-- Version vérifiée : **Foundry VTT 14**
-- Version actuelle de Foundry FM : **1.2.1**
-- Interface : **Français**
-
-## 📜 Changelog
+## Changelog
 
 ### 1.2.1 — Correctifs de fiabilité
 
@@ -284,12 +251,10 @@ Le développement quotidien doit donc rester sur **`dev`**. La branche **`master
 
 Le changelog complet est disponible dans [`CHANGELOG.md`](CHANGELOG.md).
 
-## 📄 Licence
+## Licence et crédits
 
 Foundry FM est distribué sous licence **MIT**.
 
 Voir [`LICENSE`](LICENSE).
-
----
 
 Développé pour **Foundry Virtual Tabletop** par **Saurusius**. 🎵
